@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle graph paper backdrop matching the Matematik Tingkatan 1 textbook aesthetic */
+.bg-math-grid {
+  background-color: #eef7ff;
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Vibrant comic halftone backdrop for Senarai Kandungan */
+.bg-comic-contents {
+  background-color: #d6eeff;
+  background-image:
+    radial-gradient(circle at 12% 16%, rgba(254, 240, 138, 0.72) 0%, rgba(254, 240, 138, 0) 34%),
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 36%),
+    radial-gradient(circle at 92% 14%, rgba(192, 132, 252, 0.5) 0%, rgba(192, 132, 252, 0) 36%),
+    radial-gradient(circle at 86% 88%, rgba(196, 181, 253, 0.55) 0%, rgba(196, 181, 253, 0) 40%),
+    radial-gradient(circle at 10% 82%, rgba(196, 181, 253, 0.48) 0%, rgba(196, 181, 253, 0) 36%),
+    radial-gradient(rgba(59, 130, 246, 0.16) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 14px 14px;
+}
+
+/* Comic halftone dots overlay for individual Bab cards */
+.comic-card-halftone {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.45) 1.3px, transparent 1.3px),
+    radial-gradient(rgba(15, 23, 42, 0.06) 1.1px, transparent 1.1px);
+  background-size: 10px 10px, 14px 14px;
+  background-position: 0 0, 5px 5px;
+}
+
+/* Crisp illustrated textbook card outline */
+.comic-panel {
+  border: 2px solid #0f172a;
+  box-shadow: 0 4px 0 #0f172a;
+}
+
+.comic-panel-sm {
+  border: 2px solid #0f172a;
+  box-shadow: 0 3px 0 #0f172a;
+}
+
+.comic-button {
+  border: 2px solid #0f172a;
+  box-shadow: 0 4px 0 #0f172a;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comic-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0f172a;
+}
+
+.comic-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0f172a;
+}
+
+.comic-bab-card {
+  border: 2.5px solid #0f172a;
+  box-shadow: 0 4px 0 #0f172a, inset 0 0 0 3px rgba(255, 255, 255, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.comic-bab-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 8px 0 #0f172a, inset 0 0 0 3px rgba(255, 255, 255, 0.7);
+}
+
+.comic-bab-card:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 2px 0 #0f172a, inset 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.comic-notebook-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 23px,
+    rgba(148, 163, 184, 0.32) 23px,
+    rgba(148, 163, 184, 0.32) 24px
+  );
+}
+
+.katex-display {
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+/* Accessible colorful range sliders for Simulasi Penerokaan */
+input[type="range"].math-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  border: 1.5px solid #0f172a;
+  outline: none;
+}
+
+input[type="range"].math-slider-blue::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 2px solid #0f172a;
+  box-shadow: 0 2px 0 #0f172a;
+  cursor: pointer;
+}
+
+input[type="range"].math-slider-pink::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ec4899;
+  border: 2px solid #0f172a;
+  box-shadow: 0 2px 0 #0f172a;
+  cursor: pointer;
+}
+
+input[type="range"].math-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #6d28d9;
+  border: 2px solid #0f172a;
+  box-shadow: 0 2px 0 #0f172a;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

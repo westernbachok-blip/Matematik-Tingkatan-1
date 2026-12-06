@@ -1,0 +1,10 @@
+{
+  "name": "Remix Folio Math",
+  "description": "Interactive educational companion for Mathematics 1 PDF textbooks featuring live page reading, AI chapter analysis, interactive math labs, step-by-step tutoring, quizzes, and flashcards.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
